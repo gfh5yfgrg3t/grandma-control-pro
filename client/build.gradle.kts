@@ -1,8 +1,10 @@
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+val supabaseUrl = System.getenv("SUPABASE_URL") ?: ""
+val supabaseKey = System.getenv("SUPABASE_ANON_KEY") ?: ""
 
 android {
     namespace = "com.grandmacontrol.client"
@@ -12,8 +14,14 @@ android {
         applicationId = "com.grandmacontrol.client"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseKey\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
