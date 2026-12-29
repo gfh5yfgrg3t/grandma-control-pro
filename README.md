@@ -19,7 +19,7 @@ Android-приложение из двух частей: Admin и Client. Обм
 
 В проекте должны быть включены Email Auth и Data API. В SQL Editor должны быть созданы таблицы `devices` и `commands` с RLS-политиками владельца, а таблица `commands` должна разрешать владельцу чтение и вставку собственных команд.
 
-Схема, используемая приложениями:
+Дополнительно один раз выполните SQL из файла `supabase/set_device_online.sql` в Supabase SQL Editor. Он создаёт безопасную RPC-функцию для обновления статуса устройства.\n\nСхема, используемая приложениями:
 
 - `devices(id, owner_id, device_name, online, created_at)`
 - `commands(id, owner_id, device_id, command_type, payload, created_at)`
