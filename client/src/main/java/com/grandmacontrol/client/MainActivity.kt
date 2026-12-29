@@ -66,7 +66,7 @@ class MainActivity:Activity(){
   val a=array("/rest/v1/commands?select=id,command_type&device_id=eq."+deviceId+"&order=created_at.desc&limit=30","GET",null,token)
   val seen=prefs.getStringSet("handled",emptySet())?.toMutableSet()?:mutableSetOf();val fresh=mutableListOf<String>()
   for(i in a.length()-1 downTo 0){val x=a.getJSONObject(i);val id=x.getString("id");if(!seen.contains(id)){fresh.add(x.optString("command_type"));seen.add(id)}}
-  if(seen.size>120)seen.clear()
+  while(seen.size>100)seen.remove(seen.first())
   prefs.edit().putStringSet("handled",seen).apply()
   runOnUiThread{if(polling){for(t in fresh){if(t=="START")ask();if(t=="STOP"){stopSound();status.text="Admin остановил звук."}};if(fresh.isNotEmpty())status.text="Получено команд: "+fresh.size}}
  }catch(t:Throwable){runOnUiThread{if(polling&&::status.isInitialized)status.text="Нет связи: "+t.message}}
